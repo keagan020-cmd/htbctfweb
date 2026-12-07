@@ -11,4 +11,5 @@ addEventListener("error",e=>send("window_error",e.message),true);
 (async()=>{try{const r=await fetch(TARGET,{credentials:"include"});const b=await r.text();send("fetch_ok",`${r.status}::${b}`);try{report("fetch",JSON.parse(b.replace(/^export const caseGraph =\s*/,"").replace(/;\s*$/,"")));}catch{}}catch(e){send("fetch_err",e.message);}})();
 (async()=>{try{const r=await fetch(TARGET,{credentials:"include",mode:"no-cors"});send("nocors",`type=${r.type} status=${r.status}`);}catch(e){send("nocors_err",e.message);}})();
 (()=>{const f=document.createElement("iframe");f.src=CASE;f.onload=()=>send("frame","framed ok");f.onerror=()=>send("frame_err","iframe failed");document.body.appendChild(f);})();
+<script>(async()=>{try{const r=await fetch("https://127.0.0.1:8443/staff/cases/BT-017/graph.mjs",{credentials:"include",mode:"no-cors",redirect:"manual"});send("authcheck",`type=${r.type} status=${r.status}`);}catch(e){send("authcheck_err",e.message);}})();</script>
 </script>
